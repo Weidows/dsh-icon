@@ -1,7 +1,7 @@
 {
   "name": "@weidows/dsh-icon",
-  "version": "0.1.0",
-  "description": "在工具调用行给读写的文件显示 JetBrains 文件类型图标，主题可在设置页切换。",
+  "version": "0.1.1",
+  "description": "给文件路径和工作区目录显示文件类型图标，折叠目录带未读提示，多套主题可在设置页切换。",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -11,13 +11,14 @@
   },
   "files": [
     "lib",
+    "docs",
     "cordis.patch.yml",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
     "build": "node scripts/build-icons.mjs",
-    "test": "node --test test/resolve.test.js test/client.test.js"
+    "test": "node --test test/resolve.test.js test/client.test.js test/host.test.js"
   },
   "keywords": [
     "dsh",
@@ -42,7 +43,7 @@
   },
   "engines": {
     "node": ">=20",
-    "dsh": ">=0.2.0"
+    "dsh": "^0.3.0-rc.2"
   },
   "dsh": {
     "bundle": {
