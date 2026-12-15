@@ -18,3 +18,16 @@ export function iconIdFor(baseName, table) {
   }
   return table.file;
 }
+
+export function folderIconIdFor(folderName, expanded, table) {
+  var low = String(folderName == null ? "" : folderName).toLowerCase();
+  var maps = expanded
+    ? [table.folderNamesExpanded, table.folderNames]
+    : [table.folderNames, table.folderNamesExpanded];
+  for (var m = 0; m < maps.length; m++) {
+    var map = maps[m];
+    if (low && map && map[low]) return map[low];
+  }
+  if (expanded && table.folderExpanded) return table.folderExpanded;
+  return table.folder || table.file;
+}

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { baseNameOf, iconIdFor } from "../src/resolve.js";
+import { baseNameOf, folderIconIdFor, iconIdFor } from "../src/resolve.js";
 
 const table = {
   file: "file_text",
@@ -22,4 +22,21 @@ test("iconIdFor prefers file names, then the longest extension", () => {
   assert.equal(iconIdFor("client.ts", table), "file_ts");
   assert.equal(iconIdFor("unknown.bin", table), "file_text");
   assert.equal(iconIdFor("", table), "file_text");
+});
+
+test("folderIconIdFor picks named closed/open folder icons with fallbacks", () => {
+  const folders = {
+    file: "file_text",
+    folder: "folder",
+    folderExpanded: "folder_open",
+    folderNames: { docs: "folder_docs", src: "folder_src" },
+    folderNamesExpanded: { docs: "folder_docs_open" }
+  };
+  assert.equal(folderIconIdFor("docs", false, folders), "folder_docs");
+  assert.equal(folderIconIdFor("DOCS", true, folders), "folder_docs_open");
+  assert.equal(folderIconIdFor("src", true, folders), "folder_src");
+  assert.equal(folderIconIdFor("unknown", false, folders), "folder");
+  assert.equal(folderIconIdFor("unknown", true, folders), "folder_open");
+  assert.equal(folderIconIdFor("", false, folders), "folder");
+  assert.equal(folderIconIdFor("docs", false, { file: "file_text", folder: "plain" }), "plain");
 });
