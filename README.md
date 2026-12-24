@@ -3,6 +3,8 @@
 [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/weidows/dsh-icon)
 [![license](https://img.shields.io/github/license/Weidows/dsh-icon?style=flat-square)](LICENSE)
 
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+
 给 DSH 里的文件路径加图标：工具调用行（read / write / edit / apply_patch 等）、markdown 文件链接、已编辑文件卡片与审阅/预览头部、搜索/差异结果、上下文文件列表里的路径前都会显示对应文件类型的图标。工作区树里的目录图标也会跟随主题；目录折叠时，目录图标右上角显示运行中转圈动画和未读会话数（按会话的未读提示计数，子目录逐层累加），两者同时存在时合并在同一个角标里。
 
 设置页可以按位置单独选择图标主题：全部位置、工具调用行、Markdown 链接、文件卡片/列表、工具结果/路径、工作区目录，各位置可组合不同主题或分别关闭。
