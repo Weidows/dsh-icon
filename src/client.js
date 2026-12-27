@@ -513,7 +513,7 @@
         if (direct) return direct;
       } catch (error) { /* absent service */ }
     }
-    var parts = name.split(".");
+    var parts = name.split(/[.:]/);
     var current = ctx;
     for (var i = 0; i < parts.length; i++) {
       if (!current) return undefined;
@@ -526,7 +526,7 @@
     var svc = {
       sessions: serviceOf(ctx, "sessions"),
       workspaces: serviceOf(ctx, "workspaces"),
-      statuses: serviceOf(ctx, "uiSession.sessionStatus")
+      statuses: serviceOf(ctx, "uiSession:sessionStatus")
     };
     if (!svc.statuses) {
       var uiSession = serviceOf(ctx, "uiSession");
@@ -728,7 +728,7 @@
       var React = require("react");
       var h = React.createElement;
       return {
-        inject: ["slots", "sessions", "workspaces", "uiSession", "uiSession.sessionStatus"],
+        inject: ["slots", "sessions", "workspaces", "uiSession", "uiSession:sessionStatus"],
         apply: function (ctx) {
           if (!document.body) {
             document.addEventListener("DOMContentLoaded", function () { install(ctx); }, { once: true });

@@ -173,7 +173,7 @@ function loadBundle(options = {}) {
     slots,
     sessions: { list: sources.sessions },
     workspaces: { list: sources.workspaces },
-    "uiSession.sessionStatus": sources.statuses
+    "uiSession:sessionStatus": sources.statuses
   };
   plugin.apply({ effect: (fn) => effects.push(fn()), get: (name) => serviceMap[name] });
   const renderPanel = () => { hookCursor = 0; return panels[0](); };
@@ -194,6 +194,7 @@ test("bundle registers, decorates file rows and multi-file targets, and emits ic
   const { plugin, row, targetRow, wrapper, style, effects, renderPanel } = loadBundle();
   await settle();
   assert.equal(plugin.inject[0], "slots");
+  assert.ok(plugin.inject.includes("uiSession:sessionStatus"), "status service uses the colon key");
   assert.match(row.attrs["data-dsh-icon"], /^jetbrains-dark:file_/);
   assert.match(targetRow.attrs["data-dsh-icon"], /^jetbrains-dark:file_/);
   assert.equal(wrapper.attrs["data-dsh-icon"], undefined, "the fileLinks wrapper must not get an icon");
